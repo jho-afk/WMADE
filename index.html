@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartShift — Startup E-Business Presentation Deck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso-dark: #16110e;
+      --espresso-card: #221a15;
+      --espresso-border: #3d2e24;
+      --amber-accent: #d97706;
+      --amber-soft: #f59e0b;
+      --cream-text: #faf6f0;
+      --muted-sand: #c7b9a8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0e0b09;
+      color: var(--cream-text);
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(217, 119, 6, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(120, 53, 15, 0.22), transparent 45%),
+        #0e0b09;
+    }
+
+    .stage-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      min-height: 0;
+    }
+
+    .deck-frame {
+      width: 100%;
+      max-width: 1280px;
+      height: 100%;
+      max-height: 740px;
+      background: linear-gradient(160deg, var(--espresso-dark) 0%, #1c1511 100%);
+      border: 1px solid var(--espresso-border);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .progress-bar-wrap {
+      height: 4px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #b45309, #f59e0b);
+      transition: width 0.28s ease;
+    }
+
+    .slide {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      padding: 28px 36px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-panel {
+      background: rgba(34, 26, 21, 0.85);
+      border: 1px solid var(--espresso-border);
+      border-radius: 14px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(217, 119, 6, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .module-btn {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .module-btn.active {
+      background-color: #d97706;
+      color: #ffffff;
+      border-color: #f59e0b;
+    }
+
+    @media (max-width: 768px) {
+      .deck-frame {
+        max-height: none;
+        height: auto;
+        min-height: 78vh;
+      }
+      .slide {
+        padding: 20px 18px;
+      }
+    }
+
+    @media print {
+      body, .app-shell {
+        background: #ffffff !important;
+        color: #111827 !important;
+        height: auto !important;
+        display: block !important;
+      }
+      .stage-area {
+        display: block !important;
+        padding: 0 !important;
+      }
+      .deck-frame {
+        max-width: none !important;
+        max-height: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        min-height: 96vh;
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .card-panel {
+        background: #f9fafb !important;
+        border: 1px solid #d1d5db !important;
+        color: #111827 !important;
+      }
+      .controls-bar, .progress-bar-wrap {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Slide Stage -->
+    <main class="stage-area">
+      <div class="deck-frame" id="deckFrame">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill" style="width: 10%;"></div>
+        </div>
+
+        <!-- SLIDE 1: Title & Startup Identity -->
+        <section class="slide active" data-slide="1" data-title="Title & Startup Identity">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="pill-tag">WMADE 4 • Startup E-Business Proposal</span>
+            <span class="text-xs sm:text-sm text-amber-300 font-medium">
+              Pilot Partner: James Wright Café, Baguio City
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+            <div class="lg:col-span-8 space-y-5">
+              <!-- Brand Logo -->
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-2xl bg-amber-600/20 border border-amber-400/50 flex items-center justify-center">
+                  <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SmartShift Logo">
+                    <path d="M23 7H14C10.6863 7 8 9.68629 8 13C8 16.3137 10.6863 19 14 19H22C25.3137 19 28 21.6863 28 25C28 28.3137 25.3137 31 22 31H12" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="25" cy="7.5" r="3" fill="#fbbf24" />
+                    <circle cx="11" cy="30.5" r="3" fill="#d97706" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                    Smart<span class="text-amber-400">Shift</span>
+                  </div>
+                  <div class="text-xs uppercase tracking-widest text-stone-400">
+                    Café Workforce &amp; Attendance Analytics
+                  </div>
+                </div>
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white leading-tight">
+                Data Analytics-Based Mobile App for Café Staff Scheduling &amp; Attendance
+              </h1>
+
+              <p class="text-base sm:text-lg text-stone-300 max-w-2xl">
+                Helping small and medium-sized cafés eliminate manual roster errors, track attendance accurately, and schedule shifts fairly using real-time workforce data.
+              </p>
+
+              <div class="flex flex-wrap gap-3 pt-1 text-sm">
+                <div class="card-panel px-4 py-2 text-stone-200">
+                  <span class="text-amber-400 font-semibold">Developed By:</span> Charnel Jho
+                </div>
+                <div class="card-panel px-4 py-2 text-stone-200">
+                  <span class="text-amber-400 font-semibold">Pilot Site:</span> James Wright Café, Baguio City
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4">
+              <div class="card-panel p-5 space-y-4">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-amber-400">
+                  Solution Overview
+                </h2>
+                <ul class="space-y-3 text-sm text-stone-200">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-amber-400 font-bold">•</span>
+                    <span>Automated shift scheduling &amp; conflict alerts for café managers</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-amber-400 font-bold">•</span>
+                    <span>One-tap mobile attendance, break logs, and shift/leave requests</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-amber-400 font-bold">•</span>
+                    <span>Predictive staffing insights &amp; equitable shift allocation</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between items-center text-xs text-stone-400 border-t border-stone-800 pt-3">
+            <span>WMADE 4 • e-Business Startup Proposal</span>
+            <span>Aligned with UN SDG 8: Decent Work and Economic Growth</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: The Problem & Research Context -->
+        <section class="slide" data-slide="2" data-title="The Problem & Research Context">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
+            <div>
+              <span class="pill-tag">01 • Problem &amp; Research Context</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                Manual Café Operations Create Cost, Errors &amp; Burnout
+              </h2>
+            </div>
+            <span class="text-xs text-amber-300 font-medium">UN SDG 8 • Decent Work</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-3">
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="card-panel p-4">
+                <h3 class="text-base font-bold text-amber-400">Manual Rosters</h3>
+                <p class="text-sm text-stone-300 mt-1">
+                  Spreadsheets and manual rosters cause shift conflicts and mismatched peak vs. off-peak coverage.
+                </p>
+              </div>
+              <div class="card-panel p-4">
+                <h3 class="text-base font-bold text-amber-400">Paper Attendance Logs</h3>
+                <p class="text-sm text-stone-300 mt-1">
+                  Paper timecards lead to recording mistakes, tardiness blind spots, and slow payroll reconciliation.
+                </p>
+              </div>
+              <div class="card-panel p-4">
+                <h3 class="text-base font-bold text-amber-400">Scattered Chat Updates</h3>
+                <p class="text-sm text-stone-300 mt-1">
+                  Last-minute schedule changes in messaging apps get missed, triggering confusion and missed shifts.
+                </p>
+              </div>
+              <div class="card-panel p-4">
+                <h3 class="text-base font-bold text-amber-400">Staff Stress &amp; Retention</h3>
+                <p class="text-sm text-stone-300 mt-1">
+                  Unpredictable hours and uneven shift loads heighten work pressure and turnover in lean café teams.
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 card-panel p-5 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="text-lg font-bold text-white mb-2">Hospitality Research &amp; Policy Context</h3>
+                <ul class="space-y-2.5 text-sm text-stone-200">
+                  <li>
+                    <strong class="text-amber-300">İşeri et al. (2025):</strong> Effective service scheduling must account for demand fluctuations, worker skills, fairness, and preferences to protect service quality and labor costs.
+                  </li>
+                  <li>
+                    <strong class="text-amber-300">Nguyen-Tat et al. (2024):</strong> Digital attendance systems reduce manual administrative workload, improve record accuracy, and centralize HR data.
+                  </li>
+                  <li>
+                    <strong class="text-amber-300">Zupančič &amp; Panov (2024):</strong> Analyzing historical attendance profiles with data analytics and machine learning helps identify absence and punctuality patterns.
+                  </li>
+                </ul>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs sm:text-sm text-amber-200">
+                <strong>UN SDG 8 Alignment:</strong> Supports fair shift allocation, accurate timekeeping, and decent, productive working conditions in local cafés.
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-stone-400 border-t border-stone-800 pt-2.5">
+            Sources: İşeri et al. (2025); Nguyen-Tat et al. (2024); Zupančič &amp; Panov (2024); United Nations SDG 8.
+          </div>
+        </section>
+
+        <!-- SLIDE 3: Target Market & User Pain Points -->
+        <section class="slide" data-slide="3" data-title="Target Market & User Pain Points">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
+            <div>
+              <span class="pill-tag">02 • Target Market &amp; User Pain Points</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                Baguio City Café Market, 5-Why Root Cause &amp; Personas
+              </h2>
+            </div>
+            <span class="text-xs text-amber-300 font-medium">DTI MSME Data • Baguio City</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto py-3">
+            <!-- Left: Market + 5-Why -->
+            <div class="lg:col-span-5 flex flex-col gap-3.5">
+              <div class="card-panel p-4">
+                <h3 class="text-base font-bold text-amber-400">Baguio City Café Opportunity (DTI MSME)</h3>
+                <p class="text-sm text-stone-300 mt-1">
+                  Small and medium food-service and café MSMEs in Baguio City face peak-season surges, part-time student schedules, and lean crews—needing affordable mobile tools rather than complex enterprise HR systems.
+                </p>
+              </div>
+              <div class="card-panel p-4 flex-1">
+                <h3 class="text-base font-bold text-amber-400">5-Why Root Cause Summary</h3>
+                <p class="text-xs text-stone-400 mt-1">Why are café scheduling and attendance inefficient?</p>
+                <ol class="list-decimal list-inside space-y-1.5 text-sm text-stone-200 mt-2">
+                  <li>Manual scheduling and tracking are still used.</li>
+                  <li>Attendance and updates are not logged or shared fast.</li>
+                  <li>Shifts overlap and schedule changes get missed.</li>
+                  <li>Managers spend extra time fixing conflicts and absences.</li>
+                  <li><strong class="text-amber-300">Root Impact:</strong> Wasted time, missed shifts, and slower café operations.</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Right: Personas -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="card-panel p-4 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-white">Amelia, 30</h3>
+                    <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">Manager</span>
+                  </div>
+                  <p class="text-xs text-stone-400">Hotel Veniz Burnham area, Baguio City • Detail-oriented &amp; practical</p>
+                  <div class="text-sm text-stone-200">
+                    <strong class="text-amber-400">Goals:</strong> Streamline staff scheduling and attendance tracking, cut errors, and save time via a mobile system.
+                  </div>
+                  <div class="text-sm text-stone-300">
+                    <strong class="text-amber-400">Frustrations:</strong> Manual scheduling errors, miscommunication, and time-consuming shift adjustments.
+                  </div>
+                </div>
+                <p class="text-xs text-stone-400 italic border-t border-stone-800 pt-2 mt-3">
+                  Checks schedules often, messages staff, and adapts to last-minute shift changes.
+                </p>
+              </div>
+
+              <div class="card-panel p-4 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-white">Olivia, 22</h3>
+                    <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">Staff / Barista</span>
+                  </div>
+                  <p class="text-xs text-stone-400">Baguio City • Hardworking, adaptable &amp; organized team player</p>
+                  <div class="text-sm text-stone-200">
+                    <strong class="text-amber-400">Goals:</strong> Check schedules easily, track attendance accurately, and avoid conflicts or missed shifts.
+                  </div>
+                  <div class="text-sm text-stone-300">
+                    <strong class="text-amber-400">Frustrations:</strong> Stressed by manual roster mistakes, unclear updates, and difficulty tracking attendance or overtime.
+                  </div>
+                </div>
+                <p class="text-xs text-stone-400 italic border-t border-stone-800 pt-2 mt-3">
+                  Prefers fast, simple mobile tools to view shifts and coordinate with coworkers.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-stone-400 border-t border-stone-800 pt-2.5">
+            Design Thinking (Empathize &amp; Define) • Personas: Amelia (Manager) &amp; Olivia (Staff) • Baguio City
+          </div>
+        </section>
+
+        <!-- SLIDE 4: The SmartShift Solution & Value Proposition -->
+        <section class="slide" data-slide="4" data-title="The SmartShift Solution & Value Proposition">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
+            <div>
+              <span class="pill-tag">03 • Solution &amp; Value Proposition Canvas</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                Turning Attendance &amp; Shift Logs into Actionable Workforce Decisions
+              </h2>
+            </div>
+            <span class="text-xs text-amber-300 font-medium">Android Studio &amp; Firebase</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto py-3">
+            <!-- Value Map -->
+            <div class="lg:col-span-6 card-panel p-4 space-y-3">
+              <h3 class="text-base font-bold uppercase tracking-wider text-amber-400">
+                SmartShift Value Map
+              </h3>
+              <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+                <h4 class="text-sm font-bold text-white">Products &amp; Services</h4>
+                <p class="text-sm text-stone-300 mt-0.5">
+                  Mobile and web workforce application built on Android Studio and Firebase that tracks attendance, generates shift schedules, and delivers analytics insights.
+                </p>
+              </div>
+              <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+                <h4 class="text-sm font-bold text-amber-300">Pain Relievers</h4>
+                <p class="text-sm text-stone-300 mt-0.5">
+                  Eliminates manual scheduling errors, reduces miscommunication, prevents shift overlaps, and saves shift-planning time.
+                </p>
+              </div>
+              <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+                <h4 class="text-sm font-bold text-amber-300">Gain Creators</h4>
+                <p class="text-sm text-stone-300 mt-0.5">
+                  Predictive staffing insights, fairness scoring for equitable shift distribution, accurate attendance logs, and instant mobile self-service.
+                </p>
+              </div>
+            </div>
+
+            <!-- Customer Profile -->
+            <div class="lg:col-span-6 card-panel p-4 space-y-3">
+              <h3 class="text-base font-bold uppercase tracking-wider text-amber-400">
+                Café Customer Profile
+              </h3>
+              <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+                <h4 class="text-sm font-bold text-white">Jobs-to-be-Done</h4>
+                <p class="text-sm text-stone-300 mt-0.5">
+                  Create and manage fair weekly staff schedules, monitor check-ins and breaks, and handle shift changes with minimal effort.
+                </p>
+              </div>
+              <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+                <h4 class="text-sm font-bold text-amber-300">Customer Pains</h4>
+                <p class="text-sm text-stone-300 mt-0.5">
+                  Manual roster errors, confusion over updates, overlooked availability, and time-consuming attendance tracking.
+                </p>
+              </div>
+              <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+                <h4 class="text-sm font-bold text-amber-300">Customer Gains</h4>
+                <p class="text-sm text-stone-300 mt-0.5">
+                  Accurate attendance records, fewer schedule conflicts, balanced staff workload, and smoother daily café operations.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-stone-400 border-t border-stone-800 pt-2.5">
+            Core Capabilities: Predictive Staffing Insights • Fairness Scoring • Instant Mobile Self-Service
+          </div>
+        </section>
+
+        <!-- SLIDE 5: Product Prototype — Manager Portal -->
+        <section class="slide" data-slide="5" data-title="Product Prototype — Manager Portal">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
+            <div>
+              <span class="pill-tag">04 • Product Prototype — Manager Portal</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                Manager Command Center for Scheduling &amp; Workforce Insights
+              </h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="managerModuleButtons">
+              <button type="button" class="module-btn active px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-700 bg-stone-800 text-stone-200" data-module="m-overview">
+                Operations Overview
+              </button>
+              <button type="button" class="module-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-700 bg-stone-800 text-stone-200" data-module="m-scheduling">
+                Intelligent Scheduling
+              </button>
+              <button type="button" class="module-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-700 bg-stone-800 text-stone-200" data-module="m-predictive">
+                Predictive Decision Support
+              </button>
+              <button type="button" class="module-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-700 bg-stone-800 text-stone-200" data-module="m-fairness">
+                Fair Workforce Allocation
+              </button>
+            </div>
+          </div>
+
+          <div class="my-auto py-3 space-y-4">
+            <!-- 4 Core Manager Modules Overview -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div class="card-panel p-4">
+                <h3 class="text-sm font-bold text-amber-400">1. Operations Overview</h3>
+                <p class="text-xs text-stone-300 mt-1">
+                  Centralized view of active staff, utilization efficiency, predicted understaffing risks, allocation fairness, and schedule compliance.
+                </p>
+              </div>
+              <div class="card-panel p-4">
+                <h3 class="text-sm font-bold text-amber-400">2. Intelligent Staff Scheduling</h3>
+                <p class="text-xs text-stone-300 mt-1">
+                  Schedule builder with auto-scheduling, shift templates, rule constraints, weekly hours tracking, and coverage gap alerts.
+                </p>
+              </div>
+              <div class="card-panel p-4">
+                <h3 class="text-sm font-bold text-amber-400">3. Predictive Decision Support</h3>
+                <p class="text-xs text-stone-300 mt-1">
+                  Forecasts staffing demand across days of the week, flags high-risk periods, and supports proactive schedule adjustments.
+                </p>
+              </div>
+              <div class="card-panel p-4">
+                <h3 class="text-sm font-bold text-amber-400">4. Fair Workforce Allocation</h3>
+                <p class="text-xs text-stone-300 mt-1">
+                  Monitors shift distribution, fairness index scores, and workload balance so no team member carries uneven shift burdens.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Module Detail Preview -->
+            <div class="card-panel p-5" id="managerModuleDetail">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white" id="mgrDetailTitle">Operations Overview</h3>
+                <span class="text-xs text-amber-300 font-semibold" id="mgrDetailTag">Centralized KPI &amp; Attendance Monitoring</span>
+              </div>
+              <p class="text-sm text-stone-300" id="mgrDetailDesc">
+                Gives café managers a single dashboard showing active headcount, utilization efficiency, understaffing alerts, equitable allocation score, schedule compliance, and real-time attendance status.
+              </p>
+            </div>
+          </div>
+
+          <div class="text-xs text-stone-400 border-t border-stone-800 pt-2.5">
+            Manager Modules: Operations Overview • Intelligent Staff Scheduling • Predictive Decision Support • Fair Workforce Allocation
+          </div>
+        </section>
+
+        <!-- SLIDE 6: Product Prototype — Staff Self-Service & Mobile Access -->
+        <section class="slide" data-slide="6" data-title="Product Prototype — Staff Self-Service & Mobile Access">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
+            <div>
+              <span class="pill-tag">05 • Staff Self-Service &amp; Mobile Access</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                Fast, Mobile-First Experience for Baristas &amp; Service Crew
+              </h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="staffModuleButtons">
+              <button type="button" class="module-btn active px-2.5 py-1 rounded-lg text-xs font-semibold border border-stone-700 bg-stone-800 text-stone-200" data-module="s-login">
+                Login
+              </button>
+              <button type="button" class="module-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-stone-700 bg-stone-800 text-stone-200" data-module="s-dashboard">
+                Staff Dashboard
+              </button>
+              <button type="button" class="module-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-stone-700 bg-stone-800 text-stone-200" data-module="s-attendance">
+                One-Tap Attendance
+              </button>
+              <button type="button" class="module-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-stone-700 bg-stone-800 text-stone-200" data-module="s-schedule">
+                View Schedule
+              </button>
+              <button type="button" class="module-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-stone-700 bg-stone-800 text-stone-200" data-module="s-requests">
+                Shift/Leave Requests
+              </button>
+            </div>
+          </div>
+
+          <div class="my-auto py-3 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              <div class="card-panel p-4 flex flex-col justify-between">
+                <div>
+                  <span class="text-xs font-bold text-amber-400">STEP 1</span>
+                  <h3 class="text-base font-bold text-white mt-1">Login</h3>
+                  <p class="text-xs sm:text-sm text-stone-300 mt-1.5">
+                    Role-based sign-in with verified email routes staff directly to their personal workspace.
+                  </p>
+                </div>
+                <span class="text-xs text-stone-400 mt-3 pt-2 border-t border-stone-800">Secure access</span>
+              </div>
+
+              <div class="card-panel p-4 flex flex-col justify-between">
+                <div>
+                  <span class="text-xs font-bold text-amber-400">STEP 2</span>
+                  <h3 class="text-base font-bold text-white mt-1">Staff Dashboard</h3>
+                  <p class="text-xs sm:text-sm text-stone-300 mt-1.5">
+                    Displays today’s shift timer, weekly hours, attendance rate, leave balance, and quick actions.
+                  </p>
+                </div>
+                <span class="text-xs text-stone-400 mt-3 pt-2 border-t border-stone-800">Daily clarity</span>
+              </div>
+
+              <div class="card-panel p-4 flex flex-col justify-between">
+                <div>
+                  <span class="text-xs font-bold text-amber-400">STEP 3</span>
+                  <h3 class="text-base font-bold text-white mt-1">One-Tap Attendance</h3>
+                  <p class="text-xs sm:text-sm text-stone-300 mt-1.5">
+                    Quick check-in, break start/end, and check-out logging with real-time cloud timestamps.
+                  </p>
+                </div>
+                <span class="text-xs text-stone-400 mt-3 pt-2 border-t border-stone-800">Accurate logs</span>
+              </div>
+
+              <div class="card-panel p-4 flex flex-col justify-between">
+                <div>
+                  <span class="text-xs font-bold text-amber-400">STEP 4</span>
+                  <h3 class="text-base font-bold text-white mt-1">View Schedule</h3>
+                  <p class="text-xs sm:text-sm text-stone-300 mt-1.5">
+                    Instant mobile access to assigned shifts, rest days, and roster updates without hunting through chats.
+                  </p>
+                </div>
+                <span class="text-xs text-stone-400 mt-3 pt-2 border-t border-stone-800">Fewer missed shifts</span>
+              </div>
+
+              <div class="card-panel p-4 flex flex-col justify-between">
+                <div>
+                  <span class="text-xs font-bold text-amber-400">STEP 5</span>
+                  <h3 class="text-base font-bold text-white mt-1">Shift/Leave Requests</h3>
+                  <p class="text-xs sm:text-sm text-stone-300 mt-1.5">
+                    Submit shift-change or leave requests digitally and track approval status plus personal punctuality stats.
+                  </p>
+                </div>
+                <span class="text-xs text-stone-400 mt-3 pt-2 border-t border-stone-800">Easy coordination</span>
+              </div>
+            </div>
+
+            <!-- Interactive Staff Module Preview -->
+            <div class="card-panel p-4" id="staffModuleDetail">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-white" id="stfDetailTitle">Login</h3>
+                <span class="text-xs text-amber-300 font-semibold" id="stfDetailTag">Role-Based Authentication</span>
+              </div>
+              <p class="text-sm text-stone-300" id="stfDetailDesc">
+                Authenticates staff via verified email and password so each barista or service crew member accesses their personal shift schedule, attendance log, and request history.
+              </p>
+            </div>
+          </div>
+
+          <div class="text-xs text-stone-400 border-t border-stone-800 pt-2.5">
+            Staff Portal: Login • Staff Dashboard • One-Tap Attendance • View Schedule • Shift/Leave Requests
+          </div>
+        </section>
+
+        <!-- SLIDE 7: B2B SaaS Business Model -->
+        <section class="slide" data-slide="7" data-title="B2B SaaS Business Model">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
+            <div>
+              <span class="pill-tag">06 • B2B SaaS Business Model</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                Recurring Subscription Model &amp; Direct Café Channels
+              </h2>
+            </div>
+            <span class="text-xs text-amber-300 font-medium">Business Model Canvas</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-auto py-3">
+            <div class="card-panel p-4">
+              <span class="text-xs font-bold uppercase text-amber-400">Tiered Subscriptions</span>
+              <div class="text-3xl font-extrabold text-white mt-1">₱999<span class="text-sm font-normal text-stone-400">/mo</span></div>
+              <p class="text-xs sm:text-sm text-stone-300 mt-2">
+                Recurring monthly/annual SaaS plans scaled by café team size (Starter &amp; Growth plans).
+              </p>
+            </div>
+
+            <div class="card-panel p-4">
+              <span class="text-xs font-bold uppercase text-amber-400">Onboarding Fee</span>
+              <div class="text-3xl font-extrabold text-white mt-1">₱1,500<span class="text-sm font-normal text-stone-400">/café</span></div>
+              <p class="text-xs sm:text-sm text-stone-300 mt-2">
+                One-time setup fee for initial staff roster migration, shift-rule setup, and crew training.
+              </p>
+            </div>
+
+            <div class="card-panel p-4">
+              <span class="text-xs font-bold uppercase text-amber-400">Analytics Add-On</span>
+              <div class="text-3xl font-extrabold text-white mt-1">₱300<span class="text-sm font-normal text-stone-400">/mo</span></div>
+              <p class="text-xs sm:text-sm text-stone-300 mt-2">
+                Optional add-on for deeper predictive staffing insights, labor trends, and exportable reports.
+              </p>
+            </div>
+
+            <div class="card-panel p-4">
+              <span class="text-xs font-bold uppercase text-amber-400">Acquisition Channels</span>
+              <div class="text-xl font-bold text-amber-300 mt-1">Direct Café Demos</div>
+              <p class="text-xs sm:text-sm text-stone-300 mt-2">
+                On-site walkthroughs at cafés, pilot showcase at James Wright Café, digital outreach, and referrals.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-panel p-4 text-xs sm:text-sm text-stone-200 flex flex-wrap justify-between gap-2">
+            <span><strong class="text-amber-400">Key Partner:</strong> James Wright Café (pilot validation)</span>
+            <span><strong class="text-amber-400">Key Resources:</strong> Mobile/Web App, Cloud DB, Analytics Engine</span>
+            <span><strong class="text-amber-400">Enterprise Support:</strong> Multi-branch café operators &amp; upgrades</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: 16-Week Developmental Plan -->
+        <section class="slide" data-slide="8" data-title="16-Week Developmental Plan">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
+            <div>
+              <span class="pill-tag">07 • 16-Week Developmental Plan</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                Four-Phase Agile Implementation Roadmap
+              </h2>
+            </div>
+            <span class="text-xs text-amber-300 font-medium">16 Weeks • Agile Phases</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-auto py-3">
+            <div class="card-panel p-4 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase text-amber-400">Phase 1 • Weeks 1 to 3</span>
+                <h3 class="text-lg font-bold text-white mt-1">Requirements &amp; UI/UX Prototyping</h3>
+                <p class="text-sm text-stone-300 mt-2">
+                  Stakeholder requirements gathering, workflow mapping, and UI/UX prototyping for Manager and Staff modules.
+                </p>
+              </div>
+              <p class="text-xs text-amber-300 mt-4 pt-2 border-t border-stone-800">
+                Deliverable: Specs &amp; UI/UX Prototype
+              </p>
+            </div>
+
+            <div class="card-panel p-4 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase text-amber-400">Phase 2 • Weeks 4 to 9</span>
+                <h3 class="text-lg font-bold text-white mt-1">Core Android &amp; Firebase Backend</h3>
+                <p class="text-sm text-stone-300 mt-2">
+                  Core Android and Firebase backend development, authentication, database sync, and scheduling/attendance modules.
+                </p>
+              </div>
+              <p class="text-xs text-amber-300 mt-4 pt-2 border-t border-stone-800">
+                Deliverable: Functional Core Build
+              </p>
+            </div>
+
+            <div class="card-panel p-4 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase text-amber-400">Phase 3 • Weeks 10 to 13</span>
+                <h3 class="text-lg font-bold text-white mt-1">Analytics Integration &amp; Testing</h3>
+                <p class="text-sm text-stone-300 mt-2">
+                  Data analytics integration, fairness scoring, report exports, and end-to-end usability testing.
+                </p>
+              </div>
+              <p class="text-xs text-amber-300 mt-4 pt-2 border-t border-stone-800">
+                Deliverable: Tested Beta System
+              </p>
+            </div>
+
+            <div class="card-panel p-4 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase text-amber-400">Phase 4 • Weeks 14 to 16</span>
+                <h3 class="text-lg font-bold text-white mt-1">Google Play &amp; Pilot Onboarding</h3>
+                <p class="text-sm text-stone-300 mt-2">
+                  Google Play deployment and full staff onboarding at James Wright Café with live performance monitoring.
+                </p>
+              </div>
+              <p class="text-xs text-amber-300 mt-4 pt-2 border-t border-stone-800">
+                Deliverable: Live Café Pilot Rollout
+              </p>
+            </div>
+          </div>
+
+          <div class="text-xs text-stone-400 border-t border-stone-800 pt-2.5">
+            Iterative Agile cycles validate usability directly with café managers and staff before wider release.
+          </div>
+        </section>
+
+        <!-- SLIDE 9: Cost, Revenue & ROI Analysis -->
+        <section class="slide" data-slide="9" data-title="Cost, Revenue & ROI Analysis">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
+            <div>
+              <span class="pill-tag">08 • Cost, Revenue &amp; ROI Analysis</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                Lean Year 1 Costs with Strong Projected Returns
+              </h2>
+            </div>
+            <span class="text-xs text-amber-300 font-semibold">68% ROI • Break-Even Month 8 / 9 Active Cafés</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-auto py-3">
+            <div class="card-panel p-4">
+              <span class="text-xs font-bold uppercase text-stone-400">Year 1 Estimated Cost</span>
+              <div class="text-3xl font-extrabold text-white mt-1">₱75,845</div>
+              <p class="text-xs text-stone-300 mt-2">
+                Dev &amp; QA stipend, Firebase Blaze cloud, domain, Play fee, Baguio demos &amp; contingency.
+              </p>
+            </div>
+
+            <div class="card-panel p-4">
+              <span class="text-xs font-bold uppercase text-stone-400">Year 1 Projected Revenue</span>
+              <div class="text-3xl font-extrabold text-amber-400 mt-1">₱127,404</div>
+              <p class="text-xs text-stone-300 mt-2">
+                Conservative rollout scaling to 15 subscribing cafés (subscriptions, onboarding &amp; add-on).
+              </p>
+            </div>
+
+            <div class="card-panel p-4">
+              <span class="text-xs font-bold uppercase text-stone-400">Year 1 Net Profit</span>
+              <div class="text-3xl font-extrabold text-emerald-400 mt-1">₱51,559</div>
+              <p class="text-xs text-stone-300 mt-2">
+                ₱127,404 revenue minus ₱75,845 Year 1 cost (68% return on investment).
+              </p>
+            </div>
+
+            <div class="card-panel p-4">
+              <span class="text-xs font-bold uppercase text-stone-400">Break-Even Milestone</span>
+              <div class="text-2xl font-extrabold text-amber-300 mt-1">Month 8 / 9 Cafés</div>
+              <p class="text-xs text-stone-300 mt-2">
+                Low cloud overhead enables break-even at Month 8 with 9 active subscribing cafés.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-panel p-4 text-xs sm:text-sm text-stone-200">
+            <strong class="text-amber-400">Operational Value for Cafés:</strong> Up to 75% reduction in managerial scheduling time while minimizing shift conflicts and over/understaffing costs.
+          </div>
+        </section>
+
+        <!-- SLIDE 10: Feasibility, Sustainability & Close -->
+        <section class="slide" data-slide="10" data-title="Feasibility, Sustainability & Close">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
+            <div>
+              <span class="pill-tag">09 • Feasibility, Sustainability &amp; Close</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                Feasible Today, Sustainable &amp; Built to Scale
+              </h2>
+            </div>
+            <span class="text-xs text-amber-300 font-medium">3-Year Expansion Roadmap</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto py-3">
+            <div class="card-panel p-4">
+              <h3 class="text-base font-bold text-amber-400">Technical Feasibility</h3>
+              <p class="text-sm text-stone-300 mt-1.5">
+                Built on Android Studio and Firebase Cloud Firestore—runs on existing staff smartphones with zero costly biometric hardware and scales smoothly in the cloud.
+              </p>
+            </div>
+
+            <div class="card-panel p-4">
+              <h3 class="text-base font-bold text-amber-400">Financial Feasibility</h3>
+              <p class="text-sm text-stone-300 mt-1.5">
+                Lean ₱75,845 Year 1 cost, low marginal hosting cost per café, and break-even at Month 8 with 9 active cafés create strong unit economics.
+              </p>
+            </div>
+
+            <div class="card-panel p-4">
+              <h3 class="text-base font-bold text-amber-400">Market Feasibility</h3>
+              <p class="text-sm text-stone-300 mt-1.5">
+                Addresses real scheduling and attendance pain points across Baguio and La Trinidad cafés with transparent, SME-friendly pricing.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-panel p-4 space-y-2">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-amber-400">
+              3-Year Expansion Roadmap
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-stone-200">
+              <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+                <strong class="text-amber-300">Year 1:</strong> Baguio &amp; La Trinidad cafés and pilot validation at James Wright Café.
+              </div>
+              <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+                <strong class="text-amber-300">Year 2:</strong> iOS version and automated Philippine payroll summaries.
+              </div>
+              <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+                <strong class="text-amber-300">Year 3+:</strong> Milk tea shops, bakeries, restaurants, and hospitality nationwide.
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-300 font-semibold border-t border-stone-800 pt-2.5">
+            <span>SmartShift — Smarter Café Schedules, Accurate Attendance &amp; Fairer Shifts.</span>
+            <span>Thank You</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Controls Bar -->
+    <footer class="controls-bar bg-stone-950 border-t border-stone-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <button type="button" id="prevBtn" class="px-3.5 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 disabled:opacity-40 text-xs font-semibold text-white border border-stone-700 cursor-pointer">
+          ← Previous
+        </button>
+        <button type="button" id="nextBtn" class="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-xs font-semibold text-white cursor-pointer">
+          Next →
+        </button>
+        <span class="text-xs font-semibold text-stone-300 ml-2" id="slideIndicator">Slide 1 / 10</span>
+        <span class="hidden sm:inline text-xs text-stone-500" id="slideTitleLabel">— Title &amp; Startup Identity</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="printPdfBtn" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 text-xs font-semibold cursor-pointer">
+          Print / PDF
+        </button>
+        <button type="button" id="fullscreenBtn" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 text-xs font-semibold cursor-pointer">
+          Fullscreen
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const managerModuleData = {
+        "m-overview": {
+          title: "Operations Overview",
+          tag: "Centralized KPI & Attendance Monitoring",
+          desc: "Gives café managers a single dashboard showing active headcount, utilization efficiency, understaffing alerts, equitable allocation score, schedule compliance, and real-time attendance status."
+        },
+        "m-scheduling": {
+          title: "Intelligent Staff Scheduling",
+          tag: "Automated Roster Builder & Conflict Prevention",
+          desc: "Supports weekly roster planning, auto-scheduling, shift templates, scheduling rules/constraints, weekly hours tracking, and instant schedule-based compliance alerts."
+        },
+        "m-predictive": {
+          title: "Predictive Decision Support",
+          tag: "Demand Forecasting & Risk Alerts",
+          desc: "Analyzes historical attendance and operational patterns to forecast staffing demand across days of the week and highlight high-risk or peak periods ahead of time."
+        },
+        "m-fairness": {
+          title: "Fair Workforce Allocation",
+          tag: "Shift Equity & Workload Balance",
+          desc: "Tracks shift hour distribution, fairness index scores, and workload balance across staff roles so shift assignments remain transparent and equitable."
+        }
+      };
+
+      const staffModuleData = {
+        "s-login": {
+          title: "Login",
+          tag: "Role-Based Authentication",
+          desc: "Authenticates staff via verified email and password so each barista or service crew member accesses their personal shift schedule, attendance log, and request history."
+        },
+        "s-dashboard": {
+          title: "Staff Dashboard",
+          tag: "Personal Shift & Attendance Summary",
+          desc: "Provides an immediate overview of today’s shift, weekly scheduled hours, attendance rate, remaining leave credits, and quick navigation shortcuts."
+        },
+        "s-attendance": {
+          title: "One-Tap Attendance",
+          tag: "Real-Time Check-In, Breaks & Check-Out",
+          desc: "Lets staff record shift check-in, break start/end, and check-out with a single tap while syncing accurate timestamps to Firebase Cloud Firestore."
+        },
+        "s-schedule": {
+          title: "View Schedule",
+          tag: "Weekly Shift Roster & Rest Days",
+          desc: "Displays upcoming shifts, shift times, and off days in a clean mobile view so staff always know when they are scheduled without relying on chat threads."
+        },
+        "s-requests": {
+          title: "Shift/Leave Requests",
+          tag: "Digital Shift Swaps & Leave Submissions",
+          desc: "Enables staff to request shift swaps or leave digitally, monitor manager approval status, and review personal punctuality and attendance records."
+        }
+      };
+
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      let currentIndex = 0;
+
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const slideIndicator = document.getElementById("slideIndicator");
+      const slideTitleLabel = document.getElementById("slideTitleLabel");
+      const progressFill = document.getElementById("progressFill");
+      const printPdfBtn = document.getElementById("printPdfBtn");
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+      function renderSlide(index) {
+        if (index < 0 || index >= slides.length) return;
+        currentIndex = index;
+
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle("active", idx === currentIndex);
+        });
+
+        const currentSlide = slides[currentIndex];
+        const title = currentSlide.getAttribute("data-title") || "";
+        slideIndicator.textContent = `Slide ${currentIndex + 1} / ${slides.length}`;
+        slideTitleLabel.textContent = `— ${title}`;
+        progressFill.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === slides.length - 1;
+      }
+
+      prevBtn.addEventListener("click", () => renderSlide(currentIndex - 1));
+      nextBtn.addEventListener("click", () => renderSlide(currentIndex + 1));
+
+      printPdfBtn.addEventListener("click", () => {
+        window.print();
+      });
+
+      fullscreenBtn.addEventListener("click", () => {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (err) {
+          // Ignore fullscreen restriction errors in embedded preview frames
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          renderSlide(currentIndex + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          renderSlide(currentIndex - 1);
+        }
+      });
+
+      // Slide 5 Manager module selector
+      const managerButtons = Array.from(document.querySelectorAll("#managerModuleButtons .module-btn"));
+      const mgrDetailTitle = document.getElementById("mgrDetailTitle");
+      const mgrDetailTag = document.getElementById("mgrDetailTag");
+      const mgrDetailDesc = document.getElementById("mgrDetailDesc");
+
+      managerButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          managerButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const key = btn.getAttribute("data-module");
+          const info = managerModuleData[key];
+          if (info) {
+            mgrDetailTitle.textContent = info.title;
+            mgrDetailTag.textContent = info.tag;
+            mgrDetailDesc.textContent = info.desc;
+          }
+        });
+      });
+
+      // Slide 6 Staff module selector
+      const staffButtons = Array.from(document.querySelectorAll("#staffModuleButtons .module-btn"));
+      const stfDetailTitle = document.getElementById("stfDetailTitle");
+      const stfDetailTag = document.getElementById("stfDetailTag");
+      const stfDetailDesc = document.getElementById("stfDetailDesc");
+
+      staffButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          staffButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const key = btn.getAttribute("data-module");
+          const info = staffModuleData[key];
+          if (info) {
+            stfDetailTitle.textContent = info.title;
+            stfDetailTag.textContent = info.tag;
+            stfDetailDesc.textContent = info.desc;
+          }
+        });
+      });
+
+      renderSlide(0);
+    })();
+  </script>
+</body>
+</html>
